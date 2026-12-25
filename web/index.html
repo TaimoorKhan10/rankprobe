@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Rankprobe — Retrieval audit</title>
+<meta name="description" content="Compare two search runs, inspect missing topics and see how score ties change nDCG. Analyze TREC files in your browser.">
+<link rel="stylesheet" href="style.css"><script defer src="sample.js"></script><script defer src="core.js"></script><script defer src="view.js"></script></head>
+<body>
+<header><nav><strong><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M0 31V13h7v18zm10 0V1h7v30zm10 0V8h7v23zm10 0V18h6v13z"/></svg>Rankprobe</strong>
+<div><button id="method">Method</button><a href="https://github.com/TaimoorKhan10/rankprobe">GitHub ↗</a><button class="solid" id="upload">Open files</button></div></nav></header>
+<main>
+<section class="tools"><div><label for="mode">Run</label><select id="mode"><option value="drop">NIST · Missing topic</option><option value="tie">NIST · Tied scores</option><option value="same">NIST · Identical runs</option><option value="local" hidden>Your files</option></select></div>
+<div><label for="k">Cutoff</label><select id="k"><option>5</option><option>10</option><option>20</option><option selected>50</option><option>100</option></select><button id="export">JSON ↓</button></div></section>
+<section class="hero"><div><span class="overline">Retrieval audit</span><h1 id="headline">One topic missing.</h1><p id="story"></p></div>
+<div class="scores"><div><span>Baseline</span><b id="base"></b></div><div><span>Present only</span><b id="seen"></b></div><div><span>All topics</span><b id="all"></b></div></div></section>
+<div class="title"><h2>Rank map</h2><div class="legend"><span><i class="hit"></i>Relevant</span><span><i></i>Other</span><span><i class="unknown"></i>Unjudged</span><span><i class="absent"></i>Missing</span></div></div>
+<div class="matrix"><div id="map"></div></div>
+<div class="under"><output id="info" aria-live="polite">Select a rank to inspect it.</output><div><button id="prev" aria-label="Previous topics">←</button><span id="page"></span><button id="next" aria-label="Next topics">→</button></div></div>
+<section id="details"><h2>Score breakdown</h2><div class="scroll"><table><thead><tr><th>Run</th><th>Topics</th><th>nDCG</th><th>Tie range</th><th>Recall</th><th>Precision</th><th>MRR</th></tr></thead><tbody id="stats"></tbody></table></div><p id="note"></p></section>
+<footer><a href="https://github.com/TaimoorKhan10">Taimoor Khan ↗</a><a href="https://github.com/TaimoorKhan10/rankprobe/tree/main/benchmark">Reproduce this benchmark ↗</a><a href="https://github.com/beir-cellar/beir/pull/241">Related BEIR fix ↗</a></footer></main>
+<dialog id="guide"><button class="close" aria-label="Close method">×</button><h2>Reading this audit</h2>
+<p>Each pair shows the same topic before and after a change. Columns are ranks, starting at one. Relevance is binary. Positive judgments count as hits. Unjudged documents receive zero gain.</p>
+<p>Baseline and all topics use the full set of judged topics. Present only averages the candidate’s returned topics. The tie range shows the lowest and highest possible mean nDCG if documents with equal scores trade positions. It includes ties across the cutoff.</p>
+<p>The <a href="https://github.com/usnistgov/trec_eval/tree/5a3423cf19024371c2ca8c666ac70d83b4a36b71/test">NIST test run</a> has 500 results for each of three topics. The demo uses derived judgments and rank aliases. One scenario removes topic 303. Another groups adjacent scores into bands of ten score groups. Both changes are simulated.</p>
+<p>Files are processed in this tab. The JSON export includes topic IDs and metrics, and omits document IDs and scores for individual documents.</p></dialog>
+<dialog id="files"><button class="close" aria-label="Close file picker">×</button><h2>Compare TREC files</h2><p>Choose UTF-8 text files up to 5 MiB each. Files stay on this device.</p>
+<label>Judgments · topic 0 document grade<input type="file" id="q"></label>
+<label>Baseline · topic Q0 document rank score tag<input type="file" id="a"></label>
+<label>Candidate · same six fields<input type="file" id="b"></label>
+<p id="error" role="alert"></p><button id="load" class="solid">Run audit</button></dialog>
+</body></html>

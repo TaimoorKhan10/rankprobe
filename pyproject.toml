@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rankprobe"
+version = "0.1.0"
+requires-python = ">=3.10"
+description = "Audit retrieval runs and test retrieval evaluators"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+rankprobe = "rankprobe.__main__:main"
+rankprobe-check = "rankprobe.probe:main"
+
+[project.urls]
+Repository = "https://github.com/TaimoorKhan10/rankprobe"
+
+[tool.setuptools]
+packages = ["rankprobe"]
